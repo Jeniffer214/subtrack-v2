@@ -13,6 +13,10 @@
 - **敏感度**：意外度 z 对 1h 反应的最小二乘斜率、R²、方向命中率（|z| ≥ 0.5）
 - **AI 解读**：Claude 仅基于上述统计写中文要点，不做预测、不给交易建议；未配置 Key 时使用规则模板
 
+## HTS 归类助手（`/hts`）
+
+输入商品描述，给出美国 HTS 10 位税号、按 GRI 的判断依据、排除的备选码，并与 CBP CROSS 裁定逐位比对；结果再经确定性校验（税号是否存在于 USITC 现行税则、是否末级、类注章注引文是否与原文逐字一致、裁定是否一致）。HTS 修订后运行 `npm run notes:build` 更新注释数据。设计与限制见 [`docs/HTS_TOOL.md`](docs/HTS_TOOL.md)。需要 `ANTHROPIC_API_KEY`，未配置时只做 USITC 关键词检索。
+
 ## 运行
 
 ```bash
@@ -36,7 +40,8 @@ npm run typecheck
 | `lib/data/demo-provider.ts` | 确定性合成数据 |
 | `lib/data/catalog.ts` | 事件与资产目录 |
 | `lib/ai/brief.ts` | Claude 解读（服务端重新计算统计，客户端只传事件 ID） |
-| `app/` | Next.js 页面与 `/api/brief` |
+| `lib/hts/` | HTS 归类：USITC 客户端、条文树、Claude 流水线、裁定比对与校验 |
+| `app/` | Next.js 页面与 `/api/brief`、`/hts`、`/api/hts/classify` |
 
 ## 已知限制
 
