@@ -68,3 +68,45 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 .formula { font-family: ui-monospace, Menlo, monospace; font-size: 12px; background: var(--bg); padding: 8px; border-radius: 6px; overflow-x: auto; }
 .nav { display: flex; gap: 8px; }
 h2 { font-size: 16px; margin: 4px 0 8px; }
+
+/* ---------- HTS 归类助手 ---------- */
+.muted { color: var(--muted); }
+.small { font-size: 12px; }
+.wrap { white-space: normal; }
+td.wrap { min-width: 180px; }
+.card h2 { font-size: 16px; margin: 4px 0 10px; }
+.card h3 { font-size: 13px; color: var(--muted); font-weight: 600; margin: 14px 0 6px; }
+.hts-form { display: flex; flex-direction: column; gap: 10px; }
+.hts-form label { display: flex; flex-direction: column; gap: 4px; color: var(--muted); font-size: 13px; }
+.hts-form textarea, .hts-form input { font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 6px 8px; }
+.hts-form .req { color: var(--down); }
+.hts-form button.btn { align-self: flex-start; padding: 6px 18px; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+.examples { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.code-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; }
+.big-code { font-size: 28px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: .5px; }
+.conf { border-radius: 999px; padding: 1px 10px; font-size: 12px; font-weight: 600; }
+.conf-高 { background: color-mix(in srgb, var(--up) 18%, transparent); color: var(--up); }
+.conf-中 { background: var(--warn-bg); color: var(--warn-text); }
+.conf-低 { background: color-mix(in srgb, var(--down) 18%, transparent); color: var(--down); }
+ol.path { list-style: none; padding: 0; margin: 8px 0; display: flex; flex-direction: column; gap: 2px; }
+ol.path li { padding-left: 14px; position: relative; }
+ol.path li::before { content: "└"; position: absolute; left: 0; color: var(--muted); }
+ol.path li:last-child { font-weight: 600; }
+.rates { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px 16px; margin: 10px 0 4px; }
+.rates > div { display: flex; flex-direction: column; }
+ul.checks { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+ul.checks li { display: flex; gap: 10px; align-items: flex-start; }
+ul.checks .icon { flex: none; width: 20px; height: 20px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: #fff; }
+ul.checks li.pass .icon { background: var(--up); }
+ul.checks li.warn .icon { background: var(--score-mid); }
+ul.checks li.fail .icon { background: var(--down); }
+ol.gri { padding-left: 20px; display: flex; flex-direction: column; gap: 8px; }
+ol.gri .rule { font-weight: 600; color: var(--accent); }
+ul.missing li { color: var(--warn-text); }
+.lvl { border-radius: 6px; padding: 1px 8px; font-size: 12px; white-space: nowrap; }
+.lvl.ok { background: color-mix(in srgb, var(--up) 18%, transparent); color: var(--up); }
+.lvl.mid { background: var(--warn-bg); color: var(--warn-text); }
+.lvl.bad { background: color-mix(in srgb, var(--down) 18%, transparent); color: var(--down); }
+.stale { color: var(--down); font-size: 12px; }
+details summary { cursor: pointer; color: var(--accent); margin: 8px 0; }

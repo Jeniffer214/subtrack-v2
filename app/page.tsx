@@ -32,6 +32,7 @@ export default async function CalendarPage({ searchParams }: { searchParams: Pro
       <header className="top">
         <h1>Printlens 澄数</h1>
         <span className="tag">透明可验证的 AI 经济日历</span>
+        <Link href="/hts" style={{ marginLeft: "auto" }}>HTS 归类助手 →</Link>
       </header>
       {provider.isDemo && (
         <div className="banner">当前为<b>演示数据</b>（程序合成，非真实行情与真实发布日程），仅用于展示产品功能，不得用于交易决策。</div>
