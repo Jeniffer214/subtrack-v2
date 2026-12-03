@@ -44,6 +44,14 @@ export interface GriStep {
   analysis: string;
 }
 
+export interface LegalCitation {
+  source: string; // "Chapter 61 Note 5", "Section XI Note 14", "GRI 3(b)"
+  quote: string; // verbatim excerpt of the official text
+  relevance: string; // why it matters for this product
+  status: "verified" | "wrong_source" | "not_found";
+  foundIn: string | null; // document where the quote was actually found
+}
+
 export interface Alternative {
   code: string;
   whyRejected: string;
@@ -55,7 +63,7 @@ export interface Classification {
   summary: string;
   productFacts: string[];
   griSteps: GriStep[];
-  legalNotes: string[];
+  legalNotes: LegalCitation[];
   alternatives: Alternative[];
   missingInfo: string[];
 }
@@ -93,6 +101,8 @@ export interface ClassifyResult {
   rulings: RulingComparison[];
   rulingSearch: { status: "ok" | "unavailable" | "none"; terms: string; manualUrl: string; note?: string };
   checks: Check[];
+  notesRevision: string;
+  notesChapters: { chapter: string; title: string; pdfUrl: string }[];
   keywordMatches: HtsLine[];
   model?: string;
   generatedAt: string;

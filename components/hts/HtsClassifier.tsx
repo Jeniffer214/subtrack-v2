@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { MATCH_LABEL, type MatchLevel } from "@/lib/hts/codes";
-import type { Check, ClassifyResult, HtsLine } from "@/lib/hts/types";
+import type { Check, ClassifyResult, HtsLine, LegalCitation } from "@/lib/hts/types";
 
 const EXAMPLES = [
   {
@@ -24,6 +24,12 @@ const EXAMPLES = [
     function: "Keeping beverages hot or cold",
   },
 ];
+
+const CITE_LABEL: Record<LegalCitation["status"], (foundIn: string | null) => string> = {
+  verified: () => "✓ 原文已核对",
+  wrong_source: (f) => `! 原文在 ${f}，出处标错`,
+  not_found: () => "✕ 原文中找不到，勿采信",
+};
 
 const STATUS_ICON: Record<Check["status"], string> = { pass: "✓", warn: "!", fail: "✕" };
 
@@ -236,15 +242,35 @@ export function HtsClassifier({ aiEnabled }: { aiEnabled: boolean }) {
                 </li>
               ))}
             </ol>
-            {c.legalNotes.length > 0 && (
-              <>
-                <h3>引用的类注 / 章注</h3>
-                <ul>
-                  {c.legalNotes.map((n, i) => (
-                    <li key={i}>{n}</li>
-                  ))}
-                </ul>
-              </>
+            <h3>引用的类注 / 章注（已与官方原文逐字核对）</h3>
+            {c.legalNotes.length > 0 ? (
+              <ul className="cites">
+                {c.legalNotes.map((n, i) => (
+                  <li key={i}>
+                    <div className="cite-head">
+                      <b>{n.source}</b>
+                      <span className={`cite-status ${n.status}`}>{CITE_LABEL[n.status](n.foundIn)}</span>
+                    </div>
+                    <blockquote>{n.quote}</blockquote>
+                    <div>{n.relevance}</div>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="muted">未引用注释。</p>
+            )}
+            {result!.notesChapters.length > 0 && (
+              <p className="muted small">
+                注释原文（{result!.notesRevision}）：
+                {result!.notesChapters.map((ch, i) => (
+                  <span key={ch.chapter}>
+                    {i > 0 && " · "}
+                    <a href={ch.pdfUrl} target="_blank" rel="noreferrer">
+                      第 {ch.chapter} 章 PDF
+                    </a>
+                  </span>
+                ))}
+              </p>
             )}
             {c.missingInfo.length > 0 && (
               <>

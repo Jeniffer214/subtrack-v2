@@ -96,6 +96,23 @@ export function buildChecks(input: {
     checks.push({ name: "CROSS 裁定比对", status, detail: parts.join("；") + "。" });
   }
 
+  const cites = classification.legalNotes;
+  if (cites.length === 0) {
+    checks.push({ name: "类注 / 章注引用核对", status: "warn", detail: "判定没有引用任何类注或章注，请人工确认是否有排除条款。" });
+  } else {
+    const bad = cites.filter((c) => c.status !== "verified");
+    checks.push({
+      name: "类注 / 章注引用核对",
+      status: bad.length === 0 ? "pass" : bad.some((c) => c.status === "not_found") ? "fail" : "warn",
+      detail:
+        bad.length === 0
+          ? `${cites.length} 条引文均已在官方注释原文中逐字找到。`
+          : `${cites.length} 条引文中 ${bad.length} 条未通过：${bad
+              .map((c) => (c.status === "not_found" ? `"${c.source}" 原文中找不到` : `"${c.source}" 实际出自 ${c.foundIn}`))
+              .join("；")}。`,
+    });
+  }
+
   const stale = rulings.filter((r) => r.staleCodes.length);
   if (stale.length) {
     checks.push({

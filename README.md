@@ -15,7 +15,7 @@
 
 ## HTS 归类助手（`/hts`）
 
-输入商品描述，给出美国 HTS 10 位税号、按 GRI 的判断依据、排除的备选码，并与 CBP CROSS 裁定逐位比对；结果再经确定性校验（税号是否存在于 USITC 现行税则、是否末级、裁定是否一致）。设计与限制见 [`docs/HTS_TOOL.md`](docs/HTS_TOOL.md)。需要 `ANTHROPIC_API_KEY`，未配置时只做 USITC 关键词检索。
+输入商品描述，给出美国 HTS 10 位税号、按 GRI 的判断依据、排除的备选码，并与 CBP CROSS 裁定逐位比对；结果再经确定性校验（税号是否存在于 USITC 现行税则、是否末级、类注章注引文是否与原文逐字一致、裁定是否一致）。HTS 修订后运行 `npm run notes:build` 更新注释数据。设计与限制见 [`docs/HTS_TOOL.md`](docs/HTS_TOOL.md)。需要 `ANTHROPIC_API_KEY`，未配置时只做 USITC 关键词检索。
 
 ## 运行
 

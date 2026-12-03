@@ -110,3 +110,10 @@ ul.missing li { color: var(--warn-text); }
 .lvl.bad { background: color-mix(in srgb, var(--down) 18%, transparent); color: var(--down); }
 .stale { color: var(--down); font-size: 12px; }
 details summary { cursor: pointer; color: var(--accent); margin: 8px 0; }
+ul.cites { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.cite-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
+.cite-status { font-size: 12px; border-radius: 6px; padding: 0 8px; }
+.cite-status.verified { background: color-mix(in srgb, var(--up) 18%, transparent); color: var(--up); }
+.cite-status.wrong_source { background: var(--warn-bg); color: var(--warn-text); }
+.cite-status.not_found { background: color-mix(in srgb, var(--down) 18%, transparent); color: var(--down); }
+blockquote { margin: 4px 0; padding: 4px 10px; border-left: 3px solid var(--border); color: var(--muted); font-family: Georgia, "Times New Roman", serif; }
